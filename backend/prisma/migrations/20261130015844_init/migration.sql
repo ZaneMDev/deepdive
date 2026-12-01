@@ -2,16 +2,16 @@
 CREATE TABLE `User` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `publicId` CHAR(12) NOT NULL,
-    `email` VARCHAR(255) NOT NULL,
     `username` VARCHAR(20) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
     `password` VARCHAR(255) NOT NULL,
     `bio` VARCHAR(200) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
     UNIQUE INDEX `User_publicId_key`(`publicId`),
-    UNIQUE INDEX `User_email_key`(`email`),
     UNIQUE INDEX `User_username_key`(`username`),
+    UNIQUE INDEX `User_email_key`(`email`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

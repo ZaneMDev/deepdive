@@ -13,8 +13,8 @@ model User {
     publicId String @unique @db.Char(12)
 
     // User Data
-    email    String  @unique @db.VarChar(255)
     username String  @unique @db.VarChar(20)
+    email    String  @unique @db.VarChar(255)
     password String  @db.VarChar(255)
     bio      String? @db.VarChar(200)
 
@@ -50,7 +50,7 @@ model Group {
 }
 
 model GroupMember {
-    // Identifiers & Foreign Keys
+    // Foreign Keys
     userId  BigInt @db.UnsignedBigInt
     groupId BigInt @db.UnsignedBigInt
 
