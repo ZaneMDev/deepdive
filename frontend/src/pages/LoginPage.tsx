@@ -1,6 +1,6 @@
+import { Link } from 'react-router';
 import backgroundImage from '../assets/background.png';
 import PasswordInput from '../components/PasswordInput';
-import { Link } from 'react-router';
 
 function LoginPage() {
     return (
@@ -11,24 +11,25 @@ function LoginPage() {
                 className="pointer-events-none absolute inset-0 size-full object-cover select-none"
             />
 
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl p-12 shadow-2xl">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Login
                 </h1>
 
                 <form
                     action=""
-                    className="flex flex-col justify-around gap-8 py-12"
+                    className="flex flex-col justify-around gap-6 py-10"
                     noValidate
                 >
                     <input
-                        type="email"
+                        type="text"
+                        name="identifier"
                         className="placeholder:text-foreground-3 text-foreground-2 focus:border-foreground-1 block w-full rounded-full border px-4 py-2 outline-none"
-                        id="email"
-                        placeholder="Email or username..."
+                        id="identifier"
+                        placeholder="Email or username"
                     />
 
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-3">
                         <PasswordInput />
 
                         <a
@@ -39,7 +40,7 @@ function LoginPage() {
                         </a>
                     </div>
 
-                    <button className="bg-brand-primary cursor-pointer rounded-full p-4 font-semibold text-white">
+                    <button className="bg-brand-primary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
                         Login
                     </button>
                 </form>
