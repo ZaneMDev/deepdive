@@ -18,6 +18,11 @@
     --color-foreground-2: var(--foreground-2);
     --color-foreground-3: var(--foreground-3);
 
+    /* Status colors */
+    --color-error: var(--error);
+    --color-warning: var(--warning);
+    --color-success: var(--success);
+
     /* Brand colors */
     --color-brand-primary: #ff8000;
     --color-brand-secondary: #00a0ff;
@@ -34,6 +39,10 @@
     --foreground-1: #303030;
     --foreground-2: #606060;
     --foreground-3: #909090;
+
+    /* Status colors */
+    --error: #ff0000;
+    --success: #00c000;
 }
 
 .dark {
@@ -46,4 +55,8 @@
     --foreground-1: #ffffff;
     --foreground-2: #e0e0e0;
     --foreground-3: #c0c0c0;
+
+    /* Status colors */
+    --error: #ff8080;
+    --success: #00ff00;
 }
