@@ -36,9 +36,9 @@
     --surface-3: #c0c0c0;
 
     /* Text colors */
-    --foreground-1: #303030;
-    --foreground-2: #606060;
-    --foreground-3: #909090;
+    --foreground-1: #303840;
+    --foreground-2: #606870;
+    --foreground-3: #9098a0;
 
     /* Status colors */
     --error: #ff0000;
@@ -47,14 +47,14 @@
 
 .dark {
     /* Background colors */
-    --surface-1: #505050;
-    --surface-2: #383838;
-    --surface-3: #202020;
+    --surface-1: #404850;
+    --surface-2: #283038;
+    --surface-3: #101820;
 
     /* Text colors */
     --foreground-1: #ffffff;
-    --foreground-2: #e0e0e0;
-    --foreground-3: #c0c0c0;
+    --foreground-2: #d0d0d0;
+    --foreground-3: #a0a0a0;
 
     /* Status colors */
     --error: #ff8080;

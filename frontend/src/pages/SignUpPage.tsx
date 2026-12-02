@@ -90,7 +90,7 @@ function SignUpPage() {
     }
 
     return (
-        <div className="flex h-screen items-center justify-center">
+        <div className="bg-surface-2 flex h-screen items-center justify-center">
             <img
                 src={backgroundImage}
                 alt="Underwater landing page background"
@@ -176,6 +176,7 @@ function SignUpPage() {
                                 type="checkbox"
                                 name="terms"
                                 id="terms"
+                                className="dark:accent-[#00c0ff]"
                                 required
                             />
                             <label htmlFor="terms">
