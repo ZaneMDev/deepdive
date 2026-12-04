@@ -4,6 +4,7 @@ import { z } from 'zod';
 import backgroundImage from '../assets/background.png';
 import PasswordInput from '../components/PasswordInput';
 import { SignUpSchema } from '../schemas/user.schema';
+import { apiFetch } from '../lib/api';
 
 type FieldErrors = Record<string, string[] | undefined>;
 
@@ -63,14 +64,10 @@ function SignUpPage() {
         }
 
         try {
-            const res = await fetch(
-                'http://localhost:5000/api/users/register',
-                {
+            const res = await apiFetch('/api/users/register', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload),
-                },
-            );
+            });
 
             const data = await res.json();
 

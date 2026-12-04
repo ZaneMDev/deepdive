@@ -1,7 +1,32 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import logo from '../assets/logo.svg';
+import { useAuth } from '../context/AuthContext';
 
 function Header() {
+    const { user, isLoading, logout } = useAuth();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(event.target as Node)
+            ) {
+                setMenuOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () =>
+            document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+    async function handleLogout() {
+        setMenuOpen(false);
+        await logout();
+    }
+
     return (
         <header className="bg-surface-1 fixed right-0 left-0 z-1 flex justify-between px-16 py-2 shadow-lg">
             <div className="flex w-1/4 items-center">
@@ -32,6 +57,41 @@ function Header() {
             </form>
 
             <div className="flex w-1/4 items-center justify-end gap-2">
+                {isLoading ? null : user ? (
+                    <div ref={menuRef} className="relative">
+                        <button
+                            type="button"
+                            onClick={() => setMenuOpen((prev) => !prev)}
+                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full font-semibold text-white shadow-sm"
+                            title={user.username}
+                            aria-expanded={menuOpen}
+                        >
+                            {user.username.charAt(0).toUpperCase()}
+                        </button>
+
+                        {menuOpen && (
+                            <div className="bg-surface-1 border-surface-3 absolute right-0 mt-2 w-48 rounded-2xl border py-2 shadow-xl">
+                                <div className="border-surface-2 border-b px-4 py-2">
+                                    <p className="text-foreground-1 truncate text-sm font-semibold">
+                                        {user.username}
+                                    </p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="text-foreground-2 flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left text-sm"
+                                >
+                                    <span className="material-symbols-outlined text-lg">
+                                        logout
+                                    </span>
+                                    Log out
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                ) : (
+                    <>
                 <Link
                     to="/login"
                     className="border-foreground-2 text-foreground-2 bg-surface-1 rounded-full border px-4 py-2"
@@ -46,6 +106,8 @@ function Header() {
                 >
                     Sign Up
                 </Link>
+                    </>
+                )}
             </div>
         </header>
     );
