@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
+import backgroundImage from './assets/background.png';
 import { AuthProvider } from './context/AuthContext';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
@@ -8,16 +9,26 @@ import SignUpPage from './pages/SignUpPage';
 function App() {
     return (
         <AuthProvider>
-        <BrowserRouter>
-            <Routes>
-                <Route element={<MainLayout />}>
-                    <Route path="/" element={<HomePage />} />
-                </Route>
+            <div className="bg-surface-2 relative min-h-screen">
+                <img
+                    src={backgroundImage}
+                    alt="Underwater background"
+                    className="pointer-events-none fixed inset-0 size-full object-cover select-none"
+                />
 
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignUpPage />} />
-            </Routes>
-        </BrowserRouter>
+                <div className="relative z-1">
+                    <BrowserRouter>
+                        <Routes>
+                            <Route element={<MainLayout />}>
+                                <Route path="/" element={<HomePage />} />
+                            </Route>
+
+                            <Route path="/login" element={<LoginPage />} />
+                            <Route path="/signup" element={<SignUpPage />} />
+                        </Routes>
+                    </BrowserRouter>
+                </div>
+            </div>
         </AuthProvider>
     );
 }

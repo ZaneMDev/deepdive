@@ -28,7 +28,7 @@ function Header() {
     }
 
     return (
-        <header className="bg-surface-1 fixed right-0 left-0 z-1 flex justify-between px-16 py-2 shadow-lg">
+        <header className="bg-surface-1 fixed right-0 left-0 z-10 flex justify-between px-16 py-2 shadow-lg">
             <div className="flex w-1/4 items-center">
                 <Link to="/" className="block size-fit" title="Home">
                     <img

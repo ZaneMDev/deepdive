@@ -82,12 +82,6 @@ function LoginPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
-            <img
-                src={backgroundImage}
-                alt="Underwater landing page background"
-                className="pointer-events-none absolute inset-0 size-full object-cover select-none"
-            />
-
             <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Login

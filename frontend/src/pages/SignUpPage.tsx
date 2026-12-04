@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { z } from 'zod';
-import backgroundImage from '../assets/background.png';
 import PasswordInput from '../components/PasswordInput';
 import { SignUpSchema } from '../schemas/user.schema';
 import { apiFetch } from '../lib/api';
@@ -87,13 +86,7 @@ function SignUpPage() {
     }
 
     return (
-        <div className="bg-surface-2 flex h-screen items-center justify-center">
-            <img
-                src={backgroundImage}
-                alt="Underwater landing page background"
-                className="pointer-events-none absolute inset-0 size-full object-cover select-none"
-            />
-
+        <div className="flex h-screen items-center justify-center">
             <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Sign Up
