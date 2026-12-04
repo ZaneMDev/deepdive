@@ -6,6 +6,9 @@ import { useAuth } from '../context/AuthContext';
 function Header() {
     const { user, isLoading, logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [isDark, setIsDark] = useState(() =>
+        document.documentElement.classList.contains('dark'),
+    );
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -22,6 +25,14 @@ function Header() {
         return () =>
             document.removeEventListener('mousedown', handleClickOutside);
     }, []);
+
+    function toggleTheme() {
+        const nextIsDark = !isDark;
+        setIsDark(nextIsDark);
+        document.documentElement.classList.toggle('dark', nextIsDark);
+        localStorage.theme = nextIsDark ? 'dark' : 'light';
+    }
+
     async function handleLogout() {
         setMenuOpen(false);
         await logout();
@@ -57,6 +68,22 @@ function Header() {
             </form>
 
             <div className="flex w-1/4 items-center justify-end gap-2">
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="text-foreground-2 flex size-10 cursor-pointer items-center justify-center rounded-full"
+                    title={
+                        isDark ? 'Switch to light mode' : 'Switch to dark mode'
+                    }
+                    aria-label={
+                        isDark ? 'Switch to light mode' : 'Switch to dark mode'
+                    }
+                >
+                    <span className="material-symbols-outlined select-none">
+                        {isDark ? 'light_mode' : 'dark_mode'}
+                    </span>
+                </button>
+
                 {isLoading ? null : user ? (
                     <div ref={menuRef} className="relative">
                         <button
