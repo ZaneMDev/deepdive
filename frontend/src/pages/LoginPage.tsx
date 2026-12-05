@@ -101,13 +101,23 @@ function LoginPage() {
                     />
 
                     <div className="flex flex-col gap-1.5">
-                    <input
-                        type="text"
-                        name="identifier"
-                        className="placeholder:text-foreground-3 text-foreground-2 focus:border-foreground-1 block w-full rounded-full border px-4 py-2 outline-none"
-                        id="identifier"
-                        placeholder="Email or username"
-                    />
+                        <div className="relative flex items-center">
+                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 text-[20px]! select-none">
+                                person
+                            </span>
+
+                            <input
+                                type="text"
+                                name="identifier"
+                                className={`placeholder:text-foreground-3 text-foreground-2 bg-surface-2 block w-full rounded-full border py-2 pr-4 pl-12 outline-none ${
+                                    fieldErrors.identifier
+                                        ? 'border-error'
+                                        : 'border-transparent'
+                                }`}
+                                id="identifier"
+                                placeholder="Email or username..."
+                            />
+                        </div>
 
                         {fieldErrors.identifier && (
                             <p className="text-error text-xs">

@@ -62,7 +62,7 @@ function Header() {
                 <input
                     type="text"
                     id="search"
-                    className="border-foreground-2 focus:border-foreground-1 bg-surface-1 text-foreground-2 placeholder:text-foreground-3 w-full rounded-full border px-12 py-2 focus:outline-none"
+                    className="bg-surface-2 text-foreground-2 placeholder:text-foreground-3 w-full rounded-full px-12 py-2 focus:outline-none"
                     placeholder="Search for a group..."
                 />
             </form>
@@ -71,7 +71,7 @@ function Header() {
                 <button
                     type="button"
                     onClick={toggleTheme}
-                    className="text-foreground-2 flex size-10 cursor-pointer items-center justify-center rounded-full"
+                    className="text-foreground-2 bg-surface-2 flex size-10 cursor-pointer items-center justify-center rounded-full"
                     title={
                         isDark ? 'Switch to light mode' : 'Switch to dark mode'
                     }
@@ -119,20 +119,20 @@ function Header() {
                     </div>
                 ) : (
                     <>
-                <Link
-                    to="/login"
-                    className="border-foreground-2 text-foreground-2 bg-surface-1 rounded-full border px-4 py-2"
+                        <Link
+                            to="/login"
+                            className="text-foreground-2 bg-surface-2 rounded-full px-4 py-2"
                             title="Log in"
-                >
+                        >
                             Log in
-                </Link>
-                <Link
-                    to="/signup"
-                    className="bg-brand-primary rounded-full px-4 py-2 text-white"
+                        </Link>
+                        <Link
+                            to="/signup"
+                            className="bg-brand-primary rounded-full px-4 py-2 text-white"
                             title="Sign up"
-                >
+                        >
                             Sign up
-                </Link>
+                        </Link>
                     </>
                 )}
             </div>
