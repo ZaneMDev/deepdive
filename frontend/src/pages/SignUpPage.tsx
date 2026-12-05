@@ -89,7 +89,7 @@ function SignUpPage() {
         <div className="flex h-screen items-center justify-center">
             <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
-                    Sign Up
+                    Sign up
                 </h1>
 
                 <form
@@ -188,7 +188,7 @@ function SignUpPage() {
                     </div>
 
                     <button className="bg-brand-primary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
-                        Sign Up
+                        Sign up
                     </button>
                 </form>
 
@@ -198,7 +198,7 @@ function SignUpPage() {
                         to="/login"
                         className="ml-1 text-[#0080ff] dark:text-[#00c0ff]"
                     >
-                        Login
+                        Log in
                     </Link>
                 </p>
             </div>

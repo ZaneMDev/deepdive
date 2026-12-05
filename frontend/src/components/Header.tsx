@@ -122,16 +122,16 @@ function Header() {
                 <Link
                     to="/login"
                     className="border-foreground-2 text-foreground-2 bg-surface-1 rounded-full border px-4 py-2"
-                    title="Login"
+                            title="Log in"
                 >
-                    Login
+                            Log in
                 </Link>
                 <Link
                     to="/signup"
                     className="bg-brand-primary rounded-full px-4 py-2 text-white"
-                    title="Sign Up"
+                            title="Sign up"
                 >
-                    Sign Up
+                            Sign up
                 </Link>
                     </>
                 )}

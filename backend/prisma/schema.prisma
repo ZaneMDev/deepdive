@@ -74,7 +74,7 @@ model Post {
     groupId  BigInt @db.UnsignedBigInt
 
     // Post Data
-    title    String  @db.VarChar(75)
+    title    String  @db.VarChar(100)
     body     String? @db.VarChar(1000)
     isEdited Boolean @default(false)
 
