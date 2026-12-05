@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { z } from 'zod';
 import PasswordInput from '../components/PasswordInput';
 import { SignUpSchema } from '../schemas/user.schema';
+import ErrorBanner from '../components/ErrorBanner';
 import { apiFetch } from '../lib/api';
 
 type FieldErrors = Record<string, string[] | undefined>;
@@ -99,11 +100,10 @@ function SignUpPage() {
                     className="flex flex-col justify-around gap-6 py-10"
                     noValidate
                 >
-                    {generalError && (
-                        <p className="text-error text-center text-sm">
-                            {generalError}
-                        </p>
-                    )}
+                    <ErrorBanner
+                        message={generalError}
+                        onClose={() => setGeneralError('')}
+                    />
 
                     <div className="flex flex-col gap-1.5">
                         <input
