@@ -34,3 +34,19 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
         return res.status(401).json({ error: 'Invalid or expired session.' });
     }
 }
+
+export function optionalAuth(req: Request, _res: Response, next: NextFunction) {
+    const token = req.cookies?.token;
+
+    if (token) {
+        try {
+            const decoded = jwt.verify(
+                token,
+                process.env.JWT_SECRET!,
+            ) as AuthPayload;
+            req.user = decoded;
+        } catch {}
+    }
+
+    next();
+}
