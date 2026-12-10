@@ -9,7 +9,7 @@ export default function PasswordInput({ hasError }: PasswordInputProps) {
 
     return (
         <div className="relative flex items-center">
-            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 text-[20px]! select-none">
+            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 select-none">
                 lock
             </span>
 
@@ -20,7 +20,7 @@ export default function PasswordInput({ hasError }: PasswordInputProps) {
                     hasError ? 'border-error' : 'border-transparent'
                 }`}
                 id="password"
-                placeholder="Password..."
+                placeholder="Password"
             />
 
             <button

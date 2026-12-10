@@ -23,9 +23,8 @@
     --color-success: var(--success);
 
     /* Brand colors */
-    --color-brand-primary: #ff8000;
-    --color-brand-secondary: #00a0ff;
-    --color-brand-accent: #ffe000;
+    --color-brand-primary: #00c0d0;
+    --color-brand-secondary: #ff8000;
 }
 
 :root {

@@ -39,7 +39,7 @@ function Header() {
     }
 
     return (
-        <header className="bg-surface-1 fixed right-0 left-0 z-10 flex justify-between px-16 py-2 shadow-lg">
+        <header className="bg-surface-1 fixed right-0 left-0 z-10 flex justify-between px-6 py-2">
             <div className="flex w-1/4 items-center">
                 <Link to="/" className="block size-fit" title="Home">
                     <img
@@ -50,7 +50,7 @@ function Header() {
                 </Link>
             </div>
 
-            <form action="" className="relative flex w-1/2 items-center">
+            <form action="" className="relative flex w-150 items-center">
                 <label
                     htmlFor="search"
                     className="pointer-events-none absolute flex px-4"
@@ -63,11 +63,11 @@ function Header() {
                     type="text"
                     id="search"
                     className="bg-surface-2 text-foreground-2 placeholder:text-foreground-3 w-full rounded-full px-12 py-2 focus:outline-none"
-                    placeholder="Search for a group..."
+                    placeholder="Search for a group"
                 />
             </form>
 
-            <div className="flex w-1/4 items-center justify-end gap-2">
+            <div className="flex w-1/4 items-center justify-end gap-3">
                 <button
                     type="button"
                     onClick={toggleTheme}
@@ -89,7 +89,7 @@ function Header() {
                         <button
                             type="button"
                             onClick={() => setMenuOpen((prev) => !prev)}
-                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full font-semibold text-white shadow-sm"
+                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full text-white"
                             title={user.username}
                             aria-expanded={menuOpen}
                         >
@@ -97,9 +97,9 @@ function Header() {
                         </button>
 
                         {menuOpen && (
-                            <div className="bg-surface-1 border-surface-3 absolute right-0 mt-2 w-48 rounded-2xl border py-2 shadow-xl">
+                            <div className="bg-surface-1 border-surface-3 absolute right-0 mt-2 w-48 rounded-2xl border py-2">
                                 <div className="border-surface-2 border-b px-4 py-2">
-                                    <p className="text-foreground-1 truncate text-sm font-semibold">
+                                    <p className="text-foreground-1 truncate text-sm">
                                         {user.username}
                                     </p>
                                 </div>
@@ -128,7 +128,7 @@ function Header() {
                         </Link>
                         <Link
                             to="/signup"
-                            className="bg-brand-primary rounded-full px-4 py-2 text-white"
+                            className="bg-brand-secondary rounded-full px-4 py-2 text-white"
                             title="Sign up"
                         >
                             Sign up
