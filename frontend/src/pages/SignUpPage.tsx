@@ -88,7 +88,7 @@ function SignUpPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Sign up
                 </h1>
@@ -107,7 +107,7 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 text-[20px]! select-none">
+                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
                                 person
                             </span>
 
@@ -120,7 +120,7 @@ function SignUpPage() {
                                         : 'border-transparent'
                                 }`}
                                 id="username"
-                                placeholder="Username..."
+                                placeholder="Username"
                             />
                         </div>
 
@@ -133,7 +133,7 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 text-[20px]! select-none">
+                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
                                 mail
                             </span>
 
@@ -146,7 +146,7 @@ function SignUpPage() {
                                         : 'border-transparent'
                                 }`}
                                 id="email"
-                                placeholder="Email..."
+                                placeholder="Email"
                             />
                         </div>
 
@@ -170,20 +170,31 @@ function SignUpPage() {
 
                     <div className="my-2 flex flex-col gap-1">
                         <div className="text-foreground-2 flex items-center gap-2 text-sm">
-                            <input
-                                type="checkbox"
-                                name="terms"
-                                id="terms"
-                                className="dark:accent-[#00c0ff]"
-                                required
-                            />
+                            <div className="relative flex items-center justify-center">
+                                <input
+                                    type="checkbox"
+                                    name="terms"
+                                    id="terms"
+                                    className="peer border-foreground-3 size-4 appearance-none rounded border-2 checked:border-transparent checked:bg-[#0080ff] dark:checked:bg-[#00c0ff]"
+                                    required
+                                />
+                                <span className="material-symbols-outlined pointer-events-none absolute text-sm text-[16px]! leading-none text-white opacity-0 [font-variation-settings:'wght'_700] peer-checked:opacity-100 dark:text-black">
+                                    check
+                                </span>
+                            </div>
                             <label htmlFor="terms">
                                 I agree to the{' '}
-                                <a href="#" className="font-semibold underline">
+                                <a
+                                    href="#"
+                                    className="font-semibold text-[#0080ff] underline dark:text-[#00c0ff]"
+                                >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
-                                <a href="#" className="font-semibold underline">
+                                <a
+                                    href="#"
+                                    className="font-semibold text-[#0080ff] underline dark:text-[#00c0ff]"
+                                >
                                     Privacy Policy
                                 </a>
                             </label>
@@ -195,7 +206,7 @@ function SignUpPage() {
                         )}
                     </div>
 
-                    <button className="bg-brand-primary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white">
                         Sign up
                     </button>
                 </form>

@@ -83,7 +83,7 @@ function LoginPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-2xl">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Log in
                 </h1>
@@ -102,7 +102,7 @@ function LoginPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute left-4 text-[20px]! select-none">
+                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
                                 person
                             </span>
 
@@ -115,7 +115,7 @@ function LoginPage() {
                                         : 'border-transparent'
                                 }`}
                                 id="identifier"
-                                placeholder="Email or username..."
+                                placeholder="Email or username"
                             />
                         </div>
 
@@ -146,7 +146,7 @@ function LoginPage() {
                         </a>
                     </div>
 
-                    <button className="bg-brand-primary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white">
                         Log in
                     </button>
                 </form>
