@@ -83,7 +83,7 @@ function LoginPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Log in
                 </h1>
@@ -102,18 +102,14 @@ function LoginPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
                                 person
                             </span>
 
                             <input
                                 type="text"
                                 name="identifier"
-                                className={`placeholder:text-foreground-3 text-foreground-2 bg-surface-2 block w-full rounded-full border py-2 pr-4 pl-12 outline-none ${
-                                    fieldErrors.identifier
-                                        ? 'border-error'
-                                        : 'border-transparent'
-                                }`}
+                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
                                 id="identifier"
                                 placeholder="Email or username"
                             />
@@ -138,25 +134,19 @@ function LoginPage() {
                             )}
                         </div>
 
-                        <a
-                            href="#"
-                            className="text-sm text-[#0080ff] dark:text-[#00c0ff]"
-                        >
+                        <a href="#" className="text-link text-sm">
                             Forgot password?
                         </a>
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-lg">
                         Log in
                     </button>
                 </form>
 
                 <p className="text-foreground-2 text-center">
                     Don't have an account?
-                    <Link
-                        to="/signup"
-                        className="ml-1 text-[#0080ff] dark:text-[#00c0ff]"
-                    >
+                    <Link to="/signup" className="text-link ml-1">
                         Sign up
                     </Link>
                 </p>

@@ -13,45 +13,59 @@
     /* Text colors */
     --color-foreground-1: var(--foreground-1);
     --color-foreground-2: var(--foreground-2);
-    --color-foreground-3: var(--foreground-3);
+    --color-link: var(--link);
 
     /* Status colors */
     --color-error: var(--error);
+    --color-error-surface: var(--error-surface);
     --color-success: var(--success);
+    --color-success-surface: var(--success-surface);
 
     /* Brand colors */
-    --color-brand-primary: #00c0d0;
-    --color-brand-secondary: #ff8000;
+    --color-brand-primary: var(--color-cyan-500);
+    --color-brand-secondary: var(--color-orange-400);
 }
 
 :root {
     /* Background colors */
-    --surface-1: #ffffff;
-    --surface-2: #f0f0f0;
+    --surface-1: var(--color-gray-50);
+    --surface-2: var(--color-gray-200);
 
     /* Text colors */
-    --foreground-1: #000810;
-    --foreground-2: #303840;
-    --foreground-3: #606870;
+    --foreground-1: var(--color-gray-800);
+    --foreground-2: var(--color-gray-700);
+    --link: var(--color-sky-600);
 
     /* Status colors */
-    --error: #ff0000;
-    --success: #00c000;
+    --error: var(--color-red-700);
+    --error-surface: color-mix(in oklab, var(--color-red-200) 80%, transparent);
+    --success: var(--color-emerald-800);
+    --success-surface: color-mix(
+        in oklab,
+        var(--color-emerald-200) 80%,
+        transparent
+    );
 }
 
 .dark {
     /* Background colors */
-    --surface-1: #404850;
-    --surface-2: #283038;
+    --surface-1: var(--color-gray-800);
+    --surface-2: var(--color-gray-900);
 
     /* Text colors */
-    --foreground-1: #ffffff;
-    --foreground-2: #e0e0e0;
-    --foreground-3: #c0c0c0;
+    --foreground-1: var(--color-gray-200);
+    --foreground-2: var(--color-gray-300);
+    --link: var(--color-sky-400);
 
     /* Status colors */
-    --error: #ff8080;
-    --success: #00ff00;
+    --error: var(--color-red-400);
+    --error-surface: color-mix(in oklab, var(--color-red-800) 35%, transparent);
+    --success: var(--color-emerald-300);
+    --success-surface: color-mix(
+        in oklab,
+        var(--color-emerald-800) 85%,
+        transparent
+    );
 }
 
 :is(
