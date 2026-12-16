@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo.png';
 import { useAuth } from '../context/AuthContext';
 
 function Header() {
