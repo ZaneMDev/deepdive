@@ -9,7 +9,7 @@ export default function ErrorBanner({ message, onClose }: ErrorBannerProps) {
     return (
         <div
             role="alert"
-            className="bg-error/15 text-error flex items-center justify-between gap-4 border-l-4 text-sm dark:bg-[#800000]/30"
+            className="text-error bg-error-surface flex items-center justify-between gap-4 border-l-4 text-sm"
         >
             <span className="flex items-center">
                 <span className="material-symbols-outlined px-3 py-2 text-[28px]!">

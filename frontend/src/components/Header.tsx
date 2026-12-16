@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo.png';
 import { useAuth } from '../context/AuthContext';
 
 function Header() {
@@ -62,7 +62,7 @@ function Header() {
                 <input
                     type="text"
                     id="search"
-                    className="bg-surface-2 text-foreground-2 placeholder:text-foreground-3 w-full rounded-full px-12 py-2 focus:outline-none"
+                    className="bg-surface-2 text-foreground-2 placeholder:text-foreground-2 w-full rounded-full px-12 py-2 inset-shadow-sm focus:outline-none"
                     placeholder="Search for a group"
                 />
             </form>
@@ -71,7 +71,7 @@ function Header() {
                 <button
                     type="button"
                     onClick={toggleTheme}
-                    className="text-foreground-2 bg-surface-2 flex size-10 cursor-pointer items-center justify-center rounded-full"
+                    className="text-foreground-2 bg-surface-2 flex size-10 cursor-pointer items-center justify-center rounded-full shadow-md"
                     title={
                         isDark ? 'Switch to light mode' : 'Switch to dark mode'
                     }
@@ -89,7 +89,7 @@ function Header() {
                         <button
                             type="button"
                             onClick={() => setMenuOpen((prev) => !prev)}
-                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full text-white"
+                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full text-white shadow-md"
                             title={user.username}
                             aria-expanded={menuOpen}
                         >
@@ -97,7 +97,7 @@ function Header() {
                         </button>
 
                         {menuOpen && (
-                            <div className="bg-surface-1 border-surface-3 absolute right-0 mt-2 w-48 rounded-2xl border py-2">
+                            <div className="bg-surface-1 border-surface-2 absolute right-0 mt-2 w-48 rounded-2xl border py-2">
                                 <div className="border-surface-2 border-b px-4 py-2">
                                     <p className="text-foreground-1 truncate text-sm">
                                         {user.username}
@@ -121,14 +121,14 @@ function Header() {
                     <>
                         <Link
                             to="/login"
-                            className="text-foreground-2 bg-surface-2 rounded-full px-4 py-2"
+                            className="text-foreground-2 bg-surface-2 rounded-full px-4 py-2 shadow-md"
                             title="Log in"
                         >
                             Log in
                         </Link>
                         <Link
                             to="/signup"
-                            className="bg-brand-secondary rounded-full px-4 py-2 text-white"
+                            className="bg-brand-secondary rounded-full px-4 py-2 text-white shadow-md"
                             title="Sign up"
                         >
                             Sign up
