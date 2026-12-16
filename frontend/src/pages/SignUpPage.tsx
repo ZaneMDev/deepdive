@@ -88,7 +88,7 @@ function SignUpPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Sign up
                 </h1>
@@ -107,18 +107,14 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
                                 person
                             </span>
 
                             <input
                                 type="text"
                                 name="username"
-                                className={`placeholder:text-foreground-3 text-foreground-2 bg-surface-2 block w-full rounded-full border py-2 pr-4 pl-12 outline-none ${
-                                    fieldErrors.username
-                                        ? 'border-error'
-                                        : 'border-transparent'
-                                }`}
+                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
                                 id="username"
                                 placeholder="Username"
                             />
@@ -133,18 +129,14 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-3 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
                                 mail
                             </span>
 
                             <input
                                 type="email"
                                 name="email"
-                                className={`placeholder:text-foreground-3 text-foreground-2 bg-surface-2 block w-full rounded-full border py-2 pr-4 pl-12 outline-none ${
-                                    fieldErrors.email
-                                        ? 'border-error'
-                                        : 'border-transparent'
-                                }`}
+                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
                                 id="email"
                                 placeholder="Email"
                             />
@@ -175,7 +167,7 @@ function SignUpPage() {
                                     type="checkbox"
                                     name="terms"
                                     id="terms"
-                                    className="peer border-foreground-3 size-4 appearance-none rounded border-2 checked:border-transparent checked:bg-[#0080ff] dark:checked:bg-[#00c0ff]"
+                                    className="peer border-foreground-2 checked:bg-brand-primary bg-surface-1 size-4 appearance-none rounded border-2 checked:border-transparent"
                                     required
                                 />
                                 <span className="material-symbols-outlined pointer-events-none absolute text-sm text-[16px]! leading-none text-white opacity-0 [font-variation-settings:'wght'_700] peer-checked:opacity-100 dark:text-black">
@@ -186,14 +178,14 @@ function SignUpPage() {
                                 I agree to the{' '}
                                 <a
                                     href="#"
-                                    className="font-semibold text-[#0080ff] underline dark:text-[#00c0ff]"
+                                    className="text-link font-semibold underline"
                                 >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
                                 <a
                                     href="#"
-                                    className="font-semibold text-[#0080ff] underline dark:text-[#00c0ff]"
+                                    className="text-link font-semibold underline"
                                 >
                                     Privacy Policy
                                 </a>
@@ -206,17 +198,14 @@ function SignUpPage() {
                         )}
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
                         Sign up
                     </button>
                 </form>
 
                 <p className="text-foreground-2 text-center">
                     Already have an account?
-                    <Link
-                        to="/login"
-                        className="ml-1 text-[#0080ff] dark:text-[#00c0ff]"
-                    >
+                    <Link to="/login" className="text-link ml-1 font-semibold">
                         Log in
                     </Link>
                 </p>
