@@ -138,3 +138,101 @@ export async function getGroupByName(req: Request, res: Response) {
         return res.status(500).json({ error: 'Server error' });
     }
 }
+
+export async function joinGroup(req: Request, res: Response) {
+    const name = req.params.name as string;
+    const userId = BigInt(req.user!.userId);
+
+    try {
+        const group = await prisma.group.findUnique({
+            where: { name },
+            select: { id: true },
+        });
+
+        if (!group) {
+            return res
+                .status(404)
+                .json({ error: `Group '${name}' not found.` });
+        }
+
+        const existingMember = await prisma.groupMember.findUnique({
+            where: {
+                userId_groupId: {
+                    userId,
+                    groupId: group.id,
+                },
+            },
+        });
+
+        if (existingMember) {
+            return res
+                .status(409)
+                .json({ error: 'You are already a member of this group.' });
+        }
+
+        await prisma.groupMember.create({
+            data: {
+                userId,
+                groupId: group.id,
+            },
+        });
+
+        return res.status(201).json({ message: `Joined ${name}!` });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ error: 'Server error' });
+    }
+}
+
+export async function leaveGroup(req: Request, res: Response) {
+    const name = req.params.name as string;
+    const userId = BigInt(req.user!.userId);
+
+    try {
+        const group = await prisma.group.findUnique({
+            where: { name },
+            select: { id: true, creatorId: true },
+        });
+
+        if (!group) {
+            return res
+                .status(404)
+                .json({ error: `Group '${name}' not found.` });
+        }
+
+        if (group.creatorId === userId) {
+            return res.status(400).json({
+                error: 'Group creators cannot leave their own group.',
+            });
+        }
+
+        const existingMember = await prisma.groupMember.findUnique({
+            where: {
+                userId_groupId: {
+                    userId,
+                    groupId: group.id,
+                },
+            },
+        });
+
+        if (!existingMember) {
+            return res
+                .status(400)
+                .json({ error: 'You are not a member of this group.' });
+        }
+
+        await prisma.groupMember.delete({
+            where: {
+                userId_groupId: {
+                    userId,
+                    groupId: group.id,
+                },
+            },
+        });
+
+        return res.json({ message: `Left ${name}.` });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ error: 'Server error' });
+    }
+}
