@@ -236,3 +236,28 @@ export async function leaveGroup(req: Request, res: Response) {
         return res.status(500).json({ error: 'Server error' });
     }
 }
+
+export async function getMyGroups(req: Request, res: Response) {
+    const userId = BigInt(req.user!.userId);
+
+    try {
+        const memberships = await prisma.groupMember.findMany({
+            where: { userId },
+            select: {
+                group: {
+                    select: {
+                        publicId: true,
+                        name: true,
+                    },
+                },
+            },
+            orderBy: { group: { name: 'asc' } },
+        });
+
+        const groups = memberships.map((m) => m.group);
+        return res.json({ groups });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ error: 'Server error' });
+    }
+}
