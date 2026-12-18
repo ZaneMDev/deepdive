@@ -5,6 +5,7 @@ import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
+import GroupPage from './pages/GroupPage';
 
 function App() {
     return (
@@ -21,6 +22,10 @@ function App() {
                         <Routes>
                             <Route element={<MainLayout />}>
                                 <Route path="/" element={<HomePage />} />
+                                <Route
+                                    path="/groups/:name"
+                                    element={<GroupPage />}
+                                />
                             </Route>
 
                             <Route path="/login" element={<LoginPage />} />
