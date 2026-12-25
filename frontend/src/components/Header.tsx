@@ -2,6 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import logo from '../assets/logo.png';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../lib/api';
+
+interface SearchGroup {
+    publicId: string;
+    name: string;
+    description: string | null;
+    _count: { members: number };
+}
 
 function Header() {
     const { user, isLoading, logout } = useAuth();
@@ -10,6 +18,10 @@ function Header() {
         document.documentElement.classList.contains('dark'),
     );
     const menuRef = useRef<HTMLDivElement>(null);
+
+    const [searchQuery, setSearchQuery] = useState('');
+    const [searchResults, setSearchResults] = useState<SearchGroup[]>([]);
+    const [searchOpen, setSearchOpen] = useState(false);
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -25,6 +37,28 @@ function Header() {
         return () =>
             document.removeEventListener('mousedown', handleClickOutside);
     }, []);
+
+    useEffect(() => {
+        const trimmed = searchQuery.trim();
+        if (!trimmed) {
+            setSearchResults([]);
+            setSearchOpen(false);
+            return;
+        }
+
+        const timer = setTimeout(async () => {
+            const res = await apiFetch(
+                `/api/groups?search=${encodeURIComponent(trimmed)}`,
+            );
+            if (res.ok) {
+                const data = await res.json();
+                setSearchResults(data.groups);
+                setSearchOpen(true);
+            }
+        }, 250);
+
+        return () => clearTimeout(timer);
+    }, [searchQuery]);
 
     function toggleTheme() {
         const nextIsDark = !isDark;
@@ -54,7 +88,15 @@ function Header() {
                 </Link>
             </div>
 
-            <form action="" className="relative flex w-150 items-center">
+            <form
+                onSubmit={(e) => e.preventDefault()}
+                onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setSearchOpen(false);
+                    }
+                }}
+                className="relative flex w-2xl items-center"
+            >
                 <label
                     htmlFor="search"
                     className="pointer-events-none absolute flex px-4"
@@ -66,9 +108,50 @@ function Header() {
                 <input
                     type="text"
                     id="search"
+                    value={searchQuery}
+                    onFocus={() => searchQuery.trim() && setSearchOpen(true)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     className="bg-surface-2 text-foreground-2 placeholder:text-foreground-2 w-full rounded-full px-12 py-2 inset-shadow-sm focus:outline-none"
                     placeholder="Search for a group"
+                    autoComplete="off"
                 />
+
+                {searchOpen && (
+                    <div className="bg-surface-1 absolute top-full right-0 left-0 rounded-2xl p-2">
+                        {searchResults.length > 0 ? (
+                            searchResults.slice(0, 5).map((group) => (
+                                <Link
+                                    key={group.publicId}
+                                    to={`/groups/${group.name}`}
+                                    onClick={() => {
+                                        setSearchOpen(false);
+                                        setSearchQuery('');
+                                    }}
+                                    className="flex items-center gap-2.5 px-3.5 py-2.5"
+                                >
+                                    <div className="bg-surface-2 size-8 shrink-0 rounded-full" />
+                                    <div className="min-w-0">
+                                        <p className="text-foreground-1 truncate font-medium">
+                                            {group.name}
+                                        </p>
+                                        <p className="text-foreground-2 truncate text-xs">
+                                            {group._count.members}{' '}
+                                            {group._count.members === 1
+                                                ? 'member'
+                                                : 'members'}
+                                            {group.description &&
+                                                ` · ${group.description}`}
+                                        </p>
+                                    </div>
+                                </Link>
+                            ))
+                        ) : (
+                            <p className="text-foreground-2 px-4 py-2 text-sm">
+                                No groups found matching "{searchQuery}"
+                            </p>
+                        )}
+                    </div>
+                )}
             </form>
 
             <div className="flex w-1/4 items-center justify-end gap-3">
