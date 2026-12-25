@@ -52,7 +52,14 @@ function Header() {
             );
             if (res.ok) {
                 const data = await res.json();
-                setSearchResults(data.groups);
+                const q = trimmed.toLowerCase();
+                setSearchResults(
+                    data.groups.sort(
+                        (a: SearchGroup, b: SearchGroup) =>
+                            +b.name.toLowerCase().startsWith(q) -
+                            +a.name.toLowerCase().startsWith(q),
+                    ),
+                );
                 setSearchOpen(true);
             }
         }, 250);
