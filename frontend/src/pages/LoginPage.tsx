@@ -16,6 +16,14 @@ function LoginPage() {
     const { setUser } = useAuth();
     const navigate = useNavigate();
 
+    function handleBack() {
+        if (window.history.length > 1) {
+            navigate(-1);
+        } else {
+            navigate('/');
+        }
+    }
+
     function handleFieldValidation(
         event: React.SyntheticEvent<HTMLFormElement>,
     ) {
@@ -83,6 +91,18 @@ function LoginPage() {
 
     return (
         <div className="flex h-screen items-center justify-center">
+            <button
+                type="button"
+                onClick={handleBack}
+                title="Go back"
+                className="bg-surface-1 text-foreground-2 fixed top-6 left-6 flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 shadow-xl"
+            >
+                <span className="material-symbols-outlined text-[18px]! select-none">
+                    arrow_back_ios
+                </span>
+                Back
+            </button>
+
             <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Log in
