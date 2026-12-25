@@ -124,7 +124,7 @@ function Header() {
                 />
 
                 {searchOpen && (
-                    <div className="bg-surface-1 absolute top-full right-0 left-0 rounded-2xl p-2">
+                    <div className="bg-surface-1 border-surface-2 absolute top-full right-0 left-0 rounded-2xl border p-2 shadow-xl">
                         {searchResults.length > 0 ? (
                             searchResults.slice(0, 5).map((group) => (
                                 <Link
