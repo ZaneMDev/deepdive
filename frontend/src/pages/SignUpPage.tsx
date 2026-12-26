@@ -198,14 +198,14 @@ function SignUpPage() {
                                 I agree to the{' '}
                                 <a
                                     href="#"
-                                    className="text-link font-semibold underline"
+                                    className="text-link underline"
                                 >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
                                 <a
                                     href="#"
-                                    className="text-link font-semibold underline"
+                                    className="text-link underline"
                                 >
                                     Privacy Policy
                                 </a>
@@ -218,14 +218,14 @@ function SignUpPage() {
                         )}
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-xl">
                         Sign up
                     </button>
                 </form>
 
                 <p className="text-foreground-2 text-center">
                     Already have an account?
-                    <Link to="/login" className="text-link ml-1 font-semibold">
+                    <Link to="/login" className="text-link ml-1">
                         Log in
                     </Link>
                 </p>

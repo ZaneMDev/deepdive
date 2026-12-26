@@ -159,7 +159,7 @@ function LoginPage() {
                         </a>
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-lg">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-lg">
                         Log in
                     </button>
                 </form>

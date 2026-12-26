@@ -2,7 +2,7 @@ function HomePage() {
     return (
         <div className="flex flex-1 items-center justify-center">
             <div className="bg-surface-1 z-1 flex h-48 w-lg flex-col justify-center gap-6 rounded-2xl p-12 text-center shadow-xl">
-                <h1 className="text-brand-secondary text-2xl font-bold">
+                <h1 className="text-brand-secondary text-2xl font-semibold">
                     👋 Welcome to DeepDive!
                 </h1>
                 <p className="text-foreground-2 italic">
