@@ -94,9 +94,9 @@ export default function GroupPage() {
     );
 
     return (
-        <div className="bg-surface-1 m-6 overflow-hidden rounded-2xl p-3 shadow-xl">
-            <div className="bg-surface-1 overflow-hidden">
-                <div className="bg-surface-2 h-36 rounded-lg inset-shadow-sm"></div>
+        <div className="bg-surface-1 m-6 rounded-2xl p-3 shadow-xl">
+            <div className="bg-surface-1 overflow-hidden rounded-lg">
+                <div className="bg-surface-2 h-36 inset-shadow-sm"></div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
                     <div className="flex items-center gap-3">
@@ -178,9 +178,7 @@ export default function GroupPage() {
                             About
                         </h2>
 
-                        <p className="rounded-2xl">
-                            {group.description || 'No description provided.'}
-                        </p>
+                        <p>{group.description || 'No description provided.'}</p>
                     </div>
 
                     <div className="flex flex-col gap-2 text-sm">

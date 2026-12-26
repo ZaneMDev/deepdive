@@ -187,7 +187,7 @@ function SignUpPage() {
                                     type="checkbox"
                                     name="terms"
                                     id="terms"
-                                    className="peer border-foreground-2 checked:bg-brand-primary bg-surface-1 size-4 appearance-none rounded border-2 checked:border-transparent"
+                                    className="peer border-foreground-2 checked:bg-accent bg-surface-1 size-4 appearance-none rounded border-2 checked:border-transparent"
                                     required
                                 />
                                 <span className="material-symbols-outlined pointer-events-none absolute text-sm text-[16px]! leading-none text-white opacity-0 [font-variation-settings:'wght'_700] peer-checked:opacity-100 dark:text-black">
@@ -198,14 +198,14 @@ function SignUpPage() {
                                 I agree to the{' '}
                                 <a
                                     href="#"
-                                    className="text-link font-semibold underline"
+                                    className="text-accent underline underline-offset-2"
                                 >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
                                 <a
                                     href="#"
-                                    className="text-link font-semibold underline"
+                                    className="text-accent underline underline-offset-2"
                                 >
                                     Privacy Policy
                                 </a>
@@ -218,14 +218,14 @@ function SignUpPage() {
                         )}
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-xl">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-xl">
                         Sign up
                     </button>
                 </form>
 
                 <p className="text-foreground-2 text-center">
                     Already have an account?
-                    <Link to="/login" className="text-link ml-1 font-semibold">
+                    <Link to="/login" className="text-accent ml-1">
                         Log in
                     </Link>
                 </p>

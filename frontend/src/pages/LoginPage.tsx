@@ -103,7 +103,7 @@ function LoginPage() {
                 Back
             </button>
 
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl p-12 shadow-xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Log in
                 </h1>
@@ -154,19 +154,19 @@ function LoginPage() {
                             )}
                         </div>
 
-                        <a href="#" className="text-link text-sm">
+                        <a href="#" className="text-accent text-sm">
                             Forgot password?
                         </a>
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-semibold text-white shadow-lg">
+                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-lg">
                         Log in
                     </button>
                 </form>
 
                 <p className="text-foreground-2 text-center">
                     Don't have an account?
-                    <Link to="/signup" className="text-link ml-1">
+                    <Link to="/signup" className="text-accent ml-1">
                         Sign up
                     </Link>
                 </p>

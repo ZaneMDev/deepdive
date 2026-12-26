@@ -13,7 +13,9 @@
     /* Text colors */
     --color-foreground-1: var(--foreground-1);
     --color-foreground-2: var(--foreground-2);
-    --color-link: var(--link);
+
+    /* Control & Link color */
+    --color-accent: var(--accent);
 
     /* Status colors */
     --color-error: var(--error);
@@ -32,9 +34,11 @@
     --surface-2: var(--color-gray-200);
 
     /* Text colors */
-    --foreground-1: var(--color-gray-800);
-    --foreground-2: var(--color-gray-700);
-    --link: var(--color-sky-600);
+    --foreground-1: var(--color-gray-950);
+    --foreground-2: var(--color-gray-600);
+
+    /* Control & Link color */
+    --accent: var(--color-blue-600);
 
     /* Status colors */
     --error: var(--color-red-700);
@@ -54,8 +58,10 @@
 
     /* Text colors */
     --foreground-1: var(--color-gray-200);
-    --foreground-2: var(--color-gray-300);
-    --link: var(--color-sky-400);
+    --foreground-2: var(--color-gray-400);
+
+    /* Control & Link color */
+    --accent: var(--color-sky-400);
 
     /* Status colors */
     --error: var(--color-red-400);

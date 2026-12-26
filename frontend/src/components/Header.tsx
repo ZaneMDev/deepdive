@@ -124,7 +124,7 @@ function Header() {
                 />
 
                 {searchOpen && (
-                    <div className="bg-surface-1 border-surface-2 absolute top-full right-0 left-0 rounded-2xl border p-2 shadow-xl">
+                    <div className="bg-surface-1 border-surface-2 absolute top-full right-0 left-0 rounded-2xl p-2 shadow-xl">
                         {searchResults.length > 0 ? (
                             searchResults.slice(0, 5).map((group) => (
                                 <Link
@@ -191,17 +191,17 @@ function Header() {
                         </button>
 
                         {menuOpen && (
-                            <div className="bg-surface-1 border-surface-2 absolute right-0 mt-2 w-48 rounded-2xl border py-2">
-                                <div className="border-surface-2 border-b px-4 py-2">
-                                    <p className="text-foreground-1 truncate text-sm">
+                                <div className="bg-surface-1 absolute right-0 mt-2 w-48 rounded-2xl p-4 shadow-lg">
+                                    <p className="text-foreground-1 truncate text-sm font-medium">
                                         {user.username}
                                     </p>
-                                </div>
+
+                                    <hr className="border-surface-2 my-3 border-t-2" />
 
                                 <button
                                     type="button"
                                     onClick={handleLogout}
-                                    className="text-foreground-2 flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left text-sm"
+                                        className="text-foreground-2 flex w-full cursor-pointer items-center gap-2 text-sm"
                                 >
                                     <span className="material-symbols-outlined text-lg">
                                         logout
