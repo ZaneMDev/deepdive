@@ -21,7 +21,7 @@ export default function Sidebar() {
     }, [user]);
 
     return (
-        <aside className="bg-surface-1 text-foreground-2 border-surface-2 fixed top-21 bottom-6 left-6 z-9 w-64 overflow-y-auto rounded-2xl p-6 text-sm shadow-xl">
+        <aside className="bg-surface-1 text-foreground-2 border-surface-2 fixed top-21 bottom-6 left-6 z-9 w-3xs overflow-y-auto rounded-2xl p-6 text-sm shadow-xl">
             <nav className="flex flex-col gap-4">
                 <Link to="/" className="flex items-center gap-3">
                     <span className="material-symbols-outlined select-none">
@@ -68,10 +68,12 @@ export default function Sidebar() {
                                 <Link
                                     key={group.publicId}
                                     to={`/groups/${group.name}`}
-                                    className="flex items-center gap-2 truncate py-1"
+                                    className="flex items-center gap-2 py-1 font-medium"
                                 >
-                                    <div className="bg-surface-2 h-8 w-8 rounded-full inset-shadow-sm"></div>
+                                    <div className="bg-surface-2 size-8 shrink-0 rounded-full inset-shadow-sm"></div>
+                                    <span className="truncate">
                                     {group.name}
+                                    </span>
                                 </Link>
                             ))}
                         </div>

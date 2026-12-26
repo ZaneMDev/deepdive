@@ -103,7 +103,7 @@ function LoginPage() {
                 Back
             </button>
 
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
+            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl p-12 shadow-xl">
                 <h1 className="text-foreground-1 text-center text-4xl font-semibold">
                     Log in
                 </h1>
