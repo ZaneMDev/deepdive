@@ -35,8 +35,8 @@ model Group {
     publicId String @unique @db.Char(12)
 
     // Group Data
-    name        String  @unique @db.VarChar(25)
-    description String? @db.VarChar(500)
+    name        String  @unique @db.VarChar(20)
+    description String? @db.VarChar(480)
 
     // Relations
     creatorId BigInt        @db.UnsignedBigInt
