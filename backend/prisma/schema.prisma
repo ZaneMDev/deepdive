@@ -101,7 +101,7 @@ model Comment {
     parentId BigInt? @db.UnsignedBigInt
 
     // Comment Data
-    content  String  @db.VarChar(1000)
+    content  String  @db.VarChar(480)
     isEdited Boolean @default(false)
 
     // Relations
