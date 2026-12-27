@@ -13,10 +13,10 @@ model User {
     publicId String @unique @db.Char(12)
 
     // User Data
-    username  String  @unique @db.VarChar(16)
-    email     String  @unique @db.VarChar(255)
-    password  String  @db.VarChar(255)
-    bio       String? @db.VarChar(160)
+    username String  @unique @db.VarChar(16)
+    email    String  @unique @db.VarChar(255)
+    password String  @db.VarChar(255)
+    bio      String? @db.VarChar(160)
 
     // Relations
     createdGroups Group[]       @relation("GroupCreator")
