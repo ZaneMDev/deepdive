@@ -12,6 +12,7 @@
     "license": "ISC",
     "type": "commonjs",
     "dependencies": {
+        "@deepdive/shared": "*",
         "@prisma/adapter-mariadb": "^7.10.1",
         "@prisma/client": "^7.10.1",
         "argon2": "^0.45.2",

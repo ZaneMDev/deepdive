@@ -1,9 +1,9 @@
+import { LoginSchema, UserSchema } from '@deepdive/shared';
 import { Request, Response } from 'express';
 import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { prisma } from '../lib/db';
-import { LoginSchema, UserSchema } from '../schemas/user.schema';
 import { generateId } from '../utils/id';
 
 export async function getUser(req: Request, res: Response) {

@@ -14,7 +14,7 @@ export const CommentSchema = z.object({
         .string()
         .trim()
         .min(1, 'Comment cannot be empty.')
-        .max(1000, 'Comment cannot exceed 1000 characters.'),
+        .max(480, 'Comment cannot exceed 480 characters.'),
 });
 
-export type Comment = z.infer<typeof CommentSchema>;
+export type CommentInput = z.infer<typeof CommentSchema>;

@@ -1,7 +1,7 @@
+import { GroupSchema } from '@deepdive/shared';
 import { Request, Response } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/db';
-import { GroupSchema } from '../schemas/group.schema';
 import { generateId } from '../utils/id';
 
 export async function createGroup(req: Request, res: Response) {
