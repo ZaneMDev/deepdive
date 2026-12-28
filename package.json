@@ -1,4 +1,11 @@
 {
+    "name": "deepdive",
+    "private": true,
+    "workspaces": [
+        "shared",
+        "backend",
+        "frontend"
+    ],
     "devDependencies": {
         "prettier": "^3.9.10"
     }

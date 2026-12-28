@@ -4,6 +4,7 @@ export const GroupSchema = z.object({
     name: z
         .string()
         .trim()
+        .min(1, 'Group name is required.')
         .min(3, 'Group name must be at least 3 characters.')
         .max(20, 'Group name cannot exceed 20 characters.')
         .regex(
@@ -19,4 +20,9 @@ export const GroupSchema = z.object({
         .optional(),
 });
 
-export type Group = z.infer<typeof GroupSchema>;
+export const GroupMemberSchema = z.object({
+    groupPublicId: z.string().trim().length(12, 'Invalid group ID.'),
+});
+
+export type GroupInput = z.infer<typeof GroupSchema>;
+export type GroupMemberInput = z.infer<typeof GroupMemberSchema>;

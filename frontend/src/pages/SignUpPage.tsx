@@ -1,8 +1,8 @@
+import { SignUpSchema } from '@deepdive/shared';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { z } from 'zod';
 import PasswordInput from '../components/PasswordInput';
-import { SignUpSchema } from '../schemas/user.schema';
 import ErrorBanner from '../components/ErrorBanner';
 import { apiFetch } from '../lib/api';
 
