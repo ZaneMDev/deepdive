@@ -1,4 +1,13 @@
 {
     "singleQuote": true,
-    "tabWidth": 4
+    "tabWidth": 4,
+    "overrides": [
+        {
+            "files": "frontend/**/*",
+            "options": {
+                "plugins": ["prettier-plugin-tailwindcss"],
+                "tailwindStylesheet": "./frontend/src/index.css"
+            }
+        }
+    ]
 }
