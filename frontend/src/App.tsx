@@ -10,7 +10,7 @@ import GroupPage from './pages/GroupPage';
 function App() {
     return (
         <AuthProvider>
-            <div className="bg-surface-2 relative min-h-screen">
+            <div className="relative min-h-screen bg-surface-2">
                 <img
                     src={backgroundImage}
                     alt="Underwater background"
