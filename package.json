@@ -6,8 +6,13 @@
         "backend",
         "frontend"
     ],
+    "scripts": {
+        "dev": "concurrently -n \"API,WEB\" -c \"cyan,yellow\" \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+        "build": "npm run build -w backend && npm run build -w frontend"
+    },
     "devDependencies": {
+        "concurrently": "^10.1.0",
         "prettier": "^3.9.10",
-        "prettier-plugin-tailwindcss": "^0.8.1"
+        "prettier-plugin-tailwindcss": "^0.7.2"
     }
 }

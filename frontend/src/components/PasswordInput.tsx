@@ -9,14 +9,14 @@ export default function PasswordInput({ hasError }: PasswordInputProps) {
 
     return (
         <div className="relative flex items-center">
-            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute left-4 select-none">
+            <span className="material-symbols-outlined pointer-events-none absolute left-4 text-foreground-2 select-none">
                 lock
             </span>
 
             <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
-                className="text-foreground-2 placeholder:text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-12 pl-12 inset-shadow-sm outline-none"
+                className="block w-full rounded-full bg-surface-2 py-2 pr-12 pl-12 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2"
                 id="password"
                 placeholder="Password"
             />
@@ -24,7 +24,7 @@ export default function PasswordInput({ hasError }: PasswordInputProps) {
             <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-foreground-2 absolute right-4 flex cursor-pointer items-center justify-center outline-none"
+                className="absolute right-4 flex cursor-pointer items-center justify-center text-foreground-2 outline-none"
             >
                 <span className="material-symbols-outlined select-none">
                     {showPassword ? 'visibility_off' : 'visibility'}
