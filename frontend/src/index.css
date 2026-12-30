@@ -30,12 +30,12 @@
 
 :root {
     /* Background colors */
-    --surface-1: var(--color-gray-50);
-    --surface-2: var(--color-gray-200);
+    --surface-1: var(--color-slate-50);
+    --surface-2: var(--color-slate-200);
 
     /* Text colors */
-    --foreground-1: var(--color-gray-950);
-    --foreground-2: var(--color-gray-600);
+    --foreground-1: var(--color-black);
+    --foreground-2: var(--color-slate-800);
 
     /* Control & Link color */
     --accent: var(--color-blue-600);
@@ -53,12 +53,12 @@
 
 .dark {
     /* Background colors */
-    --surface-1: var(--color-gray-800);
-    --surface-2: var(--color-gray-900);
+    --surface-1: var(--color-slate-800);
+    --surface-2: var(--color-slate-900);
 
     /* Text colors */
-    --foreground-1: var(--color-gray-200);
-    --foreground-2: var(--color-gray-400);
+    --foreground-1: var(--color-white);
+    --foreground-2: var(--color-slate-300);
 
     /* Control & Link color */
     --accent: var(--color-sky-400);
