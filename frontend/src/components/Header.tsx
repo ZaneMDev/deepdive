@@ -183,7 +183,7 @@ function Header() {
                         <button
                             type="button"
                             onClick={() => setMenuOpen((prev) => !prev)}
-                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full text-white shadow-md"
+                                className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-brand-secondary font-medium text-white shadow-md"
                             title={user.username}
                             aria-expanded={menuOpen}
                         >
@@ -222,7 +222,7 @@ function Header() {
                         </Link>
                         <Link
                             to="/signup"
-                            className="bg-brand-secondary rounded-full px-4 py-2 text-white shadow-md"
+                                className="rounded-full bg-brand-secondary px-4 py-2 font-medium text-white shadow-md"
                             title="Sign up"
                         >
                             Sign up

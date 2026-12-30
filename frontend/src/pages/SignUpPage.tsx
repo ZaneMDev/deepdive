@@ -204,14 +204,14 @@ function SignUpPage() {
                                 I agree to the{' '}
                                 <a
                                     href="#"
-                                    className="text-accent underline underline-offset-2"
+                                    className="font-medium text-accent underline underline-offset-2"
                                 >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
                                 <a
                                     href="#"
-                                    className="text-accent underline underline-offset-2"
+                                    className="font-medium text-accent underline underline-offset-2"
                                 >
                                     Privacy Policy
                                 </a>
@@ -231,7 +231,7 @@ function SignUpPage() {
 
                 <p className="text-center text-foreground-2">
                     Already have an account?
-                    <Link to="/login" className="text-accent ml-1">
+                    <Link to="/login" className="ml-1 font-medium text-accent">
                         Log in
                     </Link>
                 </p>

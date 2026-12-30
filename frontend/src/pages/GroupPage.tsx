@@ -123,7 +123,7 @@ export default function GroupPage() {
                         {!isCreator && (
                             <button
                                 type="button"
-                                className="bg-brand-secondary cursor-pointer rounded-full px-5 py-2 text-white shadow-md"
+                                className="cursor-pointer rounded-full bg-brand-secondary px-5 py-2 font-medium text-white shadow-md"
                                 title={isMember ? 'Leave group' : 'Join group'}
                                 onClick={handleMembershipToggle}
                             >

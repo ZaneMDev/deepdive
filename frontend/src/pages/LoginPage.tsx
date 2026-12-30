@@ -158,7 +158,7 @@ function LoginPage() {
                             )}
                         </div>
 
-                        <a href="#" className="text-accent text-sm">
+                        <a href="#" className="text-sm font-medium text-accent">
                             Forgot password?
                         </a>
                     </div>
@@ -170,7 +170,7 @@ function LoginPage() {
 
                 <p className="text-center text-foreground-2">
                     Don't have an account?
-                    <Link to="/signup" className="text-accent ml-1">
+                    <Link to="/signup" className="ml-1 font-medium text-accent">
                         Sign up
                     </Link>
                 </p>
