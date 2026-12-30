@@ -21,7 +21,7 @@ export default function Sidebar() {
     }, [user]);
 
     return (
-        <aside className="bg-surface-1 text-foreground-2 border-surface-2 fixed top-21 bottom-6 left-6 z-9 w-3xs overflow-y-auto rounded-2xl p-6 text-sm shadow-xl">
+        <aside className="fixed top-21 bottom-6 left-6 z-9 w-3xs overflow-y-auto rounded-2xl border-surface-2 bg-surface-1 p-6 text-sm text-foreground-2 shadow-xl">
             <nav className="flex flex-col gap-4">
                 <Link to="/" className="flex items-center gap-3">
                     <span className="material-symbols-outlined select-none">
@@ -55,7 +55,7 @@ export default function Sidebar() {
                     Settings
                 </Link>
 
-                <hr className="border-surface-2 my-2 border-t-2" />
+                <hr className="my-2 border-t-2 border-surface-2" />
 
                 <div className="text-foreground-1 flex items-center justify-between font-semibold">
                     Groups
@@ -70,7 +70,7 @@ export default function Sidebar() {
                                     to={`/groups/${group.name}`}
                                     className="flex items-center gap-2 py-1 font-medium"
                                 >
-                                    <div className="bg-surface-2 size-8 shrink-0 rounded-full inset-shadow-sm"></div>
+                                    <div className="size-8 shrink-0 rounded-full bg-surface-2 inset-shadow-sm"></div>
                                     <span className="truncate">
                                     {group.name}
                                     </span>
@@ -78,12 +78,12 @@ export default function Sidebar() {
                             ))}
                         </div>
                     ) : (
-                        <p className="text-foreground-2 text-center text-xs">
+                        <p className="text-center text-xs text-foreground-2">
                             You haven't joined any groups yet.
                         </p>
                     )
                 ) : (
-                    <p className="text-foreground-2 text-center text-xs">
+                    <p className="text-center text-xs text-foreground-2">
                         Log in to view and join groups.
                     </p>
                 )}

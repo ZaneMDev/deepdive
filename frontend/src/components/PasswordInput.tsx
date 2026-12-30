@@ -16,7 +16,9 @@ export default function PasswordInput({ hasError }: PasswordInputProps) {
             <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
-                className="block w-full rounded-full bg-surface-2 py-2 pr-12 pl-12 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2"
+                className={`block w-full rounded-full bg-surface-2 px-12 py-2 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2 ${
+                    hasError ? 'ring-2 ring-error' : ''
+                }`}
                 id="password"
                 placeholder="Password"
             />
