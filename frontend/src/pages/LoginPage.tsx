@@ -95,7 +95,7 @@ function LoginPage() {
                 type="button"
                 onClick={handleBack}
                 title="Go back"
-                className="bg-surface-1 text-foreground-2 fixed top-6 left-6 flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 shadow-xl"
+                className="fixed top-6 left-6 flex cursor-pointer items-center gap-1 rounded-full bg-surface-1 px-4 py-2 text-foreground-2 shadow-xl"
             >
                 <span className="material-symbols-outlined text-[18px]! select-none">
                     arrow_back_ios
@@ -103,8 +103,8 @@ function LoginPage() {
                 Back
             </button>
 
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl p-12 shadow-xl">
-                <h1 className="text-foreground-1 text-center text-4xl font-semibold">
+            <div className="absolute flex w-lg flex-col justify-center rounded-3xl bg-surface-1 p-12 shadow-xl">
+                <h1 className="text-center text-4xl font-semibold text-foreground-1">
                     Log in
                 </h1>
 
@@ -122,21 +122,25 @@ function LoginPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined pointer-events-none absolute p-4 text-foreground-2 select-none">
                                 person
                             </span>
 
                             <input
                                 type="text"
                                 name="identifier"
-                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
+                                className={`block w-full rounded-full bg-surface-2 py-2 pr-4 pl-12 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2 ${
+                                    fieldErrors.identifier
+                                        ? 'ring-2 ring-error'
+                                        : ''
+                                }`}
                                 id="identifier"
                                 placeholder="Email or username"
                             />
                         </div>
 
                         {fieldErrors.identifier && (
-                            <p className="text-error text-xs">
+                            <p className="text-sm text-error">
                                 {fieldErrors.identifier[0]}
                             </p>
                         )}
@@ -148,25 +152,25 @@ function LoginPage() {
                                 hasError={Boolean(fieldErrors.password)}
                             />
                             {fieldErrors.password && (
-                                <p className="text-error text-xs">
+                                <p className="text-sm text-error">
                                     {fieldErrors.password[0]}
                                 </p>
                             )}
                         </div>
 
-                        <a href="#" className="text-accent text-sm">
+                        <a href="#" className="text-sm font-medium text-accent">
                             Forgot password?
                         </a>
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-lg">
+                    <button className="cursor-pointer rounded-full bg-brand-secondary p-4 font-medium text-white shadow-lg">
                         Log in
                     </button>
                 </form>
 
-                <p className="text-foreground-2 text-center">
+                <p className="text-center text-foreground-2">
                     Don't have an account?
-                    <Link to="/signup" className="text-accent ml-1">
+                    <Link to="/signup" className="ml-1 font-medium text-accent">
                         Sign up
                     </Link>
                 </p>

@@ -80,7 +80,7 @@ function Header() {
     }
 
     return (
-        <header className="bg-surface-1 fixed right-0 left-0 z-10 flex h-15 justify-between px-6 shadow-md">
+        <header className="fixed right-0 left-0 z-10 flex h-15 justify-between bg-surface-1 px-6 shadow-md">
             <div className="flex w-1/4 items-center">
                 <Link
                     to="/"
@@ -118,13 +118,13 @@ function Header() {
                     value={searchQuery}
                     onFocus={() => searchQuery.trim() && setSearchOpen(true)}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="bg-surface-2 text-foreground-2 placeholder:text-foreground-2 w-full rounded-full px-12 py-2 inset-shadow-sm focus:outline-none"
+                    className="w-full rounded-full bg-surface-2 px-12 py-2 text-foreground-2 inset-shadow-sm placeholder:text-foreground-2 focus:outline-none"
                     placeholder="Search for a group"
                     autoComplete="off"
                 />
 
                 {searchOpen && (
-                    <div className="bg-surface-1 border-surface-2 absolute top-full right-0 left-0 rounded-2xl p-2 shadow-xl">
+                    <div className="absolute top-full right-0 left-0 rounded-2xl border-surface-2 bg-surface-1 p-2 shadow-xl">
                         {searchResults.length > 0 ? (
                             searchResults.slice(0, 5).map((group) => (
                                 <Link
@@ -136,12 +136,12 @@ function Header() {
                                     }}
                                     className="flex items-center gap-2.5 px-3.5 py-2.5"
                                 >
-                                    <div className="bg-surface-2 size-8 shrink-0 rounded-full" />
+                                    <div className="size-8 shrink-0 rounded-full bg-surface-2" />
                                     <div className="min-w-0">
-                                        <p className="text-foreground-1 truncate font-medium">
+                                        <p className="truncate font-medium text-foreground-1">
                                             {group.name}
                                         </p>
-                                        <p className="text-foreground-2 truncate text-xs">
+                                        <p className="truncate text-xs text-foreground-2">
                                             {group._count.members}{' '}
                                             {group._count.members === 1
                                                 ? 'member'
@@ -153,7 +153,7 @@ function Header() {
                                 </Link>
                             ))
                         ) : (
-                            <p className="text-foreground-2 px-4 py-2 text-sm">
+                            <p className="px-4 py-2 text-sm text-foreground-2">
                                 No groups found matching "{searchQuery}"
                             </p>
                         )}
@@ -165,7 +165,7 @@ function Header() {
                 <button
                     type="button"
                     onClick={toggleTheme}
-                    className="text-foreground-2 bg-surface-2 flex size-10 cursor-pointer items-center justify-center rounded-full shadow-md"
+                    className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-surface-2 text-foreground-2 shadow-md"
                     title={
                         isDark ? 'Switch to light mode' : 'Switch to dark mode'
                     }
@@ -183,7 +183,7 @@ function Header() {
                         <button
                             type="button"
                             onClick={() => setMenuOpen((prev) => !prev)}
-                            className="bg-brand-secondary flex size-10 cursor-pointer items-center justify-center rounded-full text-white shadow-md"
+                                className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-brand-secondary font-medium text-white shadow-md"
                             title={user.username}
                             aria-expanded={menuOpen}
                         >
@@ -191,17 +191,17 @@ function Header() {
                         </button>
 
                         {menuOpen && (
-                                <div className="bg-surface-1 absolute right-0 mt-2 w-48 rounded-2xl p-4 shadow-lg">
-                                    <p className="text-foreground-1 truncate text-sm font-medium">
+                                <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-surface-1 p-4 shadow-lg">
+                                    <p className="truncate text-sm font-medium text-foreground-1">
                                         {user.username}
                                     </p>
 
-                                    <hr className="border-surface-2 my-3 border-t-2" />
+                                    <hr className="my-3 border-t-2 border-surface-2" />
 
                                 <button
                                     type="button"
                                     onClick={handleLogout}
-                                        className="text-foreground-2 flex w-full cursor-pointer items-center gap-2 text-sm"
+                                        className="flex w-full cursor-pointer items-center gap-2 text-sm text-foreground-2"
                                 >
                                     <span className="material-symbols-outlined text-lg">
                                         logout
@@ -215,14 +215,14 @@ function Header() {
                     <>
                         <Link
                             to="/login"
-                            className="text-foreground-2 bg-surface-2 rounded-full px-4 py-2 shadow-md"
+                                className="rounded-full bg-surface-2 px-4 py-2 text-foreground-2 shadow-md"
                             title="Log in"
                         >
                             Log in
                         </Link>
                         <Link
                             to="/signup"
-                            className="bg-brand-secondary rounded-full px-4 py-2 text-white shadow-md"
+                                className="rounded-full bg-brand-secondary px-4 py-2 font-medium text-white shadow-md"
                             title="Sign up"
                         >
                             Sign up

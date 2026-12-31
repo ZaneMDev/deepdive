@@ -100,7 +100,7 @@ function SignUpPage() {
                 type="button"
                 onClick={handleBack}
                 title="Go back"
-                className="bg-surface-1 text-foreground-2 fixed top-6 left-6 flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 shadow-xl"
+                className="fixed top-6 left-6 flex cursor-pointer items-center gap-1 rounded-full bg-surface-1 px-4 py-2 text-foreground-2 shadow-xl"
             >
                 <span className="material-symbols-outlined text-[18px]! select-none">
                     arrow_back_ios
@@ -108,8 +108,8 @@ function SignUpPage() {
                 Back
             </button>
 
-            <div className="bg-surface-1 absolute flex w-lg flex-col justify-center rounded-3xl px-14 py-12 shadow-xl">
-                <h1 className="text-foreground-1 text-center text-4xl font-semibold">
+            <div className="absolute flex w-lg flex-col justify-center rounded-3xl bg-surface-1 px-14 py-12 shadow-xl">
+                <h1 className="text-center text-4xl font-semibold text-foreground-1">
                     Sign up
                 </h1>
 
@@ -127,21 +127,25 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined pointer-events-none absolute p-4 text-foreground-2 select-none">
                                 person
                             </span>
 
                             <input
                                 type="text"
                                 name="username"
-                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
+                                className={`block w-full rounded-full bg-surface-2 py-2 pr-4 pl-12 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2 ${
+                                    fieldErrors.username
+                                        ? 'ring-2 ring-error'
+                                        : ''
+                                }`}
                                 id="username"
                                 placeholder="Username"
                             />
                         </div>
 
                         {fieldErrors.username && (
-                            <p className="text-error text-xs">
+                            <p className="text-sm text-error">
                                 {fieldErrors.username[0]}
                             </p>
                         )}
@@ -149,21 +153,23 @@ function SignUpPage() {
 
                     <div className="flex flex-col gap-1.5">
                         <div className="relative flex items-center">
-                            <span className="material-symbols-outlined text-foreground-2 pointer-events-none absolute p-4 select-none">
+                            <span className="material-symbols-outlined pointer-events-none absolute p-4 text-foreground-2 select-none">
                                 mail
                             </span>
 
                             <input
                                 type="email"
                                 name="email"
-                                className="placeholder:text-foreground-2 text-foreground-2 bg-surface-2 block w-full rounded-full py-2 pr-4 pl-12 inset-shadow-sm outline-none"
+                                className={`block w-full rounded-full bg-surface-2 py-2 pr-4 pl-12 text-foreground-2 inset-shadow-sm outline-none placeholder:text-foreground-2 ${
+                                    fieldErrors.email ? 'ring-2 ring-error' : ''
+                                }`}
                                 id="email"
                                 placeholder="Email"
                             />
                         </div>
 
                         {fieldErrors.email && (
-                            <p className="text-error text-xs">
+                            <p className="text-sm text-error">
                                 {fieldErrors.email[0]}
                             </p>
                         )}
@@ -174,20 +180,20 @@ function SignUpPage() {
                             hasError={Boolean(fieldErrors.password)}
                         />
                         {fieldErrors.password && (
-                            <p className="text-error text-xs">
+                            <p className="text-sm text-error">
                                 {fieldErrors.password[0]}
                             </p>
                         )}
                     </div>
 
                     <div className="my-2 flex flex-col gap-1">
-                        <div className="text-foreground-2 flex items-center gap-2 text-sm">
+                        <div className="flex items-center gap-2 text-sm text-foreground-2">
                             <div className="relative flex items-center justify-center">
                                 <input
                                     type="checkbox"
                                     name="terms"
                                     id="terms"
-                                    className="peer border-foreground-2 checked:bg-accent bg-surface-1 size-4 appearance-none rounded border-2 checked:border-transparent"
+                                    className="peer size-4 appearance-none rounded border-2 border-foreground-2 bg-surface-1 checked:border-transparent checked:bg-accent"
                                     required
                                 />
                                 <span className="material-symbols-outlined pointer-events-none absolute text-sm text-[16px]! leading-none text-white opacity-0 [font-variation-settings:'wght'_700] peer-checked:opacity-100 dark:text-black">
@@ -198,34 +204,34 @@ function SignUpPage() {
                                 I agree to the{' '}
                                 <a
                                     href="#"
-                                    className="text-accent underline underline-offset-2"
+                                    className="font-medium text-accent underline underline-offset-2"
                                 >
                                     Terms of Service
                                 </a>{' '}
                                 and{' '}
                                 <a
                                     href="#"
-                                    className="text-accent underline underline-offset-2"
+                                    className="font-medium text-accent underline underline-offset-2"
                                 >
                                     Privacy Policy
                                 </a>
                             </label>
                         </div>
                         {fieldErrors.terms && (
-                            <p className="text-error text-xs">
+                            <p className="text-sm text-error">
                                 {fieldErrors.terms[0]}
                             </p>
                         )}
                     </div>
 
-                    <button className="bg-brand-secondary cursor-pointer rounded-full p-4 font-medium text-white shadow-xl">
+                    <button className="cursor-pointer rounded-full bg-brand-secondary p-4 font-medium text-white shadow-xl">
                         Sign up
                     </button>
                 </form>
 
-                <p className="text-foreground-2 text-center">
+                <p className="text-center text-foreground-2">
                     Already have an account?
-                    <Link to="/login" className="text-accent ml-1">
+                    <Link to="/login" className="ml-1 font-medium text-accent">
                         Log in
                     </Link>
                 </p>

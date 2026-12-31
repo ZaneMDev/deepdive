@@ -94,17 +94,17 @@ export default function GroupPage() {
     );
 
     return (
-        <div className="bg-surface-1 m-6 rounded-2xl p-3 shadow-xl">
-            <div className="bg-surface-1 overflow-hidden rounded-lg">
-                <div className="bg-surface-2 h-36 inset-shadow-sm"></div>
+        <div className="m-6 rounded-2xl bg-surface-1 p-3 shadow-xl">
+            <div className="overflow-hidden rounded-lg bg-surface-1">
+                <div className="h-36 bg-surface-2 inset-shadow-sm"></div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
                     <div className="flex items-center gap-3">
                         <div className="relative h-12 w-24 shrink-0">
-                            <div className="border-surface-1 bg-surface-2 absolute bottom-0 left-0 flex h-24 w-24 items-center justify-center rounded-full border-6 inset-shadow-sm"></div>
+                            <div className="absolute bottom-0 left-0 flex h-24 w-24 items-center justify-center rounded-full border-6 border-surface-1 bg-surface-2 inset-shadow-sm"></div>
                         </div>
 
-                        <h1 className="text-foreground-1 text-2xl font-semibold">
+                        <h1 className="text-2xl font-semibold text-foreground-1">
                             {group.name}
                         </h1>
                     </div>
@@ -112,7 +112,7 @@ export default function GroupPage() {
                     <div className="flex items-center gap-3">
                         <button
                             type="button"
-                            className="bg-surface-2 text-foreground-2 flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 shadow-md"
+                            className="flex cursor-pointer items-center gap-2 rounded-full bg-surface-2 px-4 py-2 text-foreground-2 shadow-md"
                         >
                             <span className="material-symbols-outlined text-lg">
                                 add
@@ -123,7 +123,7 @@ export default function GroupPage() {
                         {!isCreator && (
                             <button
                                 type="button"
-                                className="bg-brand-secondary cursor-pointer rounded-full px-5 py-2 text-white shadow-md"
+                                className="cursor-pointer rounded-full bg-brand-secondary px-5 py-2 font-medium text-white shadow-md"
                                 title={isMember ? 'Leave group' : 'Join group'}
                                 onClick={handleMembershipToggle}
                             >
@@ -134,11 +134,11 @@ export default function GroupPage() {
                 </div>
             </div>
 
-            <div className="bg-surface-1 border-surface-2 text-foreground-2 flex rounded-b-2xl border-t-2">
-                <div className="border-surface-2 w-2/3 border-r-2 px-6 text-center">
+            <div className="flex rounded-b-2xl border-t-2 border-surface-2 bg-surface-1 text-foreground-2">
+                <div className="w-2/3 border-r-2 border-surface-2 px-6 text-center">
                     <div className="flex items-center justify-between py-4 text-sm">
-                        <div className="bg-surface-2 flex rounded-full p-1 inset-shadow-sm">
-                            <button className="bg-surface-1 flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 shadow-md">
+                        <div className="flex rounded-full bg-surface-2 p-1 inset-shadow-sm">
+                            <button className="flex cursor-pointer items-center gap-1 rounded-full bg-surface-1 px-4 py-2 shadow-md">
                                 <span className="material-symbols-outlined text-[22px]!">
                                     view_agenda
                                 </span>
@@ -154,13 +154,13 @@ export default function GroupPage() {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <button className="bg-surface-2 flex cursor-pointer items-center gap-1 rounded-full p-2 shadow-md">
+                            <button className="flex cursor-pointer items-center gap-1 rounded-full bg-surface-2 p-2 shadow-md">
                                 <span className="material-symbols-outlined text-[22px]!">
                                     search
                                 </span>
                             </button>
 
-                            <button className="bg-surface-2 flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 shadow-md">
+                            <button className="flex cursor-pointer items-center gap-1 rounded-full bg-surface-2 px-4 py-2 shadow-md">
                                 Sort by
                                 <span className="material-symbols-outlined text-[22px]!">
                                     arrow_drop_down
@@ -174,7 +174,7 @@ export default function GroupPage() {
 
                 <div className="flex w-1/3 flex-col gap-8 p-6">
                     <div className="flex flex-col gap-3">
-                        <h2 className="text-foreground-1 font-semibold">
+                        <h2 className="font-semibold text-foreground-1">
                             About
                         </h2>
 
