@@ -145,7 +145,7 @@ function SignUpPage() {
                         </div>
 
                         {fieldErrors.username && (
-                            <p className="text-xs text-error">
+                            <p className="text-sm text-error">
                                 {fieldErrors.username[0]}
                             </p>
                         )}
@@ -169,7 +169,7 @@ function SignUpPage() {
                         </div>
 
                         {fieldErrors.email && (
-                            <p className="text-xs text-error">
+                            <p className="text-sm text-error">
                                 {fieldErrors.email[0]}
                             </p>
                         )}
@@ -180,7 +180,7 @@ function SignUpPage() {
                             hasError={Boolean(fieldErrors.password)}
                         />
                         {fieldErrors.password && (
-                            <p className="text-xs text-error">
+                            <p className="text-sm text-error">
                                 {fieldErrors.password[0]}
                             </p>
                         )}
@@ -218,7 +218,7 @@ function SignUpPage() {
                             </label>
                         </div>
                         {fieldErrors.terms && (
-                            <p className="text-xs text-error">
+                            <p className="text-sm text-error">
                                 {fieldErrors.terms[0]}
                             </p>
                         )}

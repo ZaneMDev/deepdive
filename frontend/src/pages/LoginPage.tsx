@@ -140,7 +140,7 @@ function LoginPage() {
                         </div>
 
                         {fieldErrors.identifier && (
-                            <p className="text-xs text-error">
+                            <p className="text-sm text-error">
                                 {fieldErrors.identifier[0]}
                             </p>
                         )}
@@ -152,7 +152,7 @@ function LoginPage() {
                                 hasError={Boolean(fieldErrors.password)}
                             />
                             {fieldErrors.password && (
-                                <p className="text-xs text-error">
+                                <p className="text-sm text-error">
                                     {fieldErrors.password[0]}
                                 </p>
                             )}
