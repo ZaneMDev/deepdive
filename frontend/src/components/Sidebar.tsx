@@ -4,9 +4,10 @@ import type { SidebarGroup } from '../layouts/MainLayout';
 
 interface Props {
     groups: SidebarGroup[];
+    onCreateGroupClick: () => void;
 }
 
-export default function Sidebar({ groups }: Props) {
+export default function Sidebar({ groups, onCreateGroupClick }: Props) {
     const { user } = useAuth();
 
     return (
@@ -46,8 +47,23 @@ export default function Sidebar({ groups }: Props) {
 
                 <hr className="my-2 border-t-2 border-surface-2" />
 
-                <div className="text-foreground-1 flex items-center justify-between font-semibold">
-                    Groups
+                <div className="flex items-center justify-between">
+                    <h2 className="font-semibold text-foreground-1">
+                        Groups{user ? ` (${groups.length})` : ''}
+                    </h2>
+
+                    {user && (
+                        <button
+                            type="button"
+                            onClick={onCreateGroupClick}
+                            title="Create group"
+                            className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface-2 text-foreground-2"
+                        >
+                            <span className="material-symbols-outlined text-[22px]! select-none">
+                                add
+                            </span>
+                        </button>
+                    )}
                 </div>
 
                 {user ? (
@@ -61,7 +77,7 @@ export default function Sidebar({ groups }: Props) {
                                 >
                                     <div className="size-8 shrink-0 rounded-full bg-surface-2 inset-shadow-sm"></div>
                                     <span className="truncate">
-                                    {group.name}
+                                        {group.name}
                                     </span>
                                 </Link>
                             ))}
