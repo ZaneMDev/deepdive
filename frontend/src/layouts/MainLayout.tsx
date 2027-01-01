@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
+import CreateGroupModal from '../components/CreateGroupModal';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
@@ -13,6 +14,7 @@ export interface SidebarGroup {
 
 function MainLayout() {
     const { user } = useAuth();
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const [myGroups, setMyGroups] = useState<SidebarGroup[]>([]);
 
     const refreshGroups = useCallback(async () => {
@@ -35,11 +37,20 @@ function MainLayout() {
         <>
             <Header />
 
-            <Sidebar groups={myGroups} />
+            <Sidebar
+                groups={myGroups}
+                onCreateGroupClick={() => setIsModalOpen(true)}
+            />
 
             <main className="flex min-h-screen flex-col pt-15 pl-70">
                 <Outlet context={{ refreshGroups }} />
             </main>
+
+            <CreateGroupModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onGroupCreated={refreshGroups}
+            />
 
             <Footer />
         </>
