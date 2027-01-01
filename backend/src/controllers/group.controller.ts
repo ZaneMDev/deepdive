@@ -62,10 +62,8 @@ export async function getGroups(req: Request, res: Response) {
             : undefined;
 
     try {
-        const groups = await prisma.group.findMany({
-            where: {
-                name: { contains: search },
-            },
+        const matches = await prisma.group.findMany({
+            where: search ? { name: { contains: search } } : undefined,
             select: {
                 publicId: true,
                 name: true,
@@ -74,8 +72,19 @@ export async function getGroups(req: Request, res: Response) {
                 _count: { select: { members: true } },
             },
             orderBy: { members: { _count: 'desc' } },
-            take: 20,
+            take: search ? 50 : 20,
         });
+
+        const groups = search
+            ? matches
+                  .sort((a, b) => {
+                      const q = search.toLowerCase();
+                      const aStarts = a.name.toLowerCase().startsWith(q);
+                      const bStarts = b.name.toLowerCase().startsWith(q);
+                      return Number(bStarts) - Number(aStarts);
+                  })
+                  .slice(0, 20)
+            : matches;
 
         return res.json({ groups });
     } catch (error) {
@@ -251,10 +260,13 @@ export async function getMyGroups(req: Request, res: Response) {
                     },
                 },
             },
-            orderBy: { group: { name: 'asc' } },
+            orderBy: {
+                group: { name: 'asc' },
+            },
         });
 
         const groups = memberships.map((m) => m.group);
+
         return res.json({ groups });
     } catch (error) {
         console.error(error);

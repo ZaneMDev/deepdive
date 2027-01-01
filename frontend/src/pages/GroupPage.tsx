@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useOutletContext, useParams } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../lib/api';
 
@@ -22,6 +22,7 @@ export default function GroupPage() {
     const { name } = useParams();
     const { user } = useAuth();
     const navigate = useNavigate();
+    const { refreshGroups } = useOutletContext<{ refreshGroups: () => void }>();
 
     const [group, setGroup] = useState<GroupDetails | null>(null);
     const [isMember, setIsMember] = useState(false);
@@ -74,7 +75,7 @@ export default function GroupPage() {
                     members: group._count.members + (isMember ? -1 : 1),
                 },
             });
-            window.dispatchEvent(new Event('groups-updated'));
+            refreshGroups();
         }
     }
 

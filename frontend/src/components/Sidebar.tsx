@@ -1,24 +1,13 @@
-import { useState, useEffect } from 'react';
-import { apiFetch } from '../lib/api';
 import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
+import type { SidebarGroup } from '../layouts/MainLayout';
 
-export default function Sidebar() {
+interface Props {
+    groups: SidebarGroup[];
+}
+
+export default function Sidebar({ groups }: Props) {
     const { user } = useAuth();
-    const [myGroups, setMyGroups] = useState<
-        { publicId: string; name: string }[]
-    >([]);
-
-    useEffect(() => {
-        if (!user) {
-            setMyGroups([]);
-            return;
-        }
-
-        apiFetch('/api/groups/me')
-            .then((res) => (res.ok ? res.json() : { groups: [] }))
-            .then((data) => setMyGroups(data.groups));
-    }, [user]);
 
     return (
         <aside className="fixed top-21 bottom-6 left-6 z-9 w-3xs overflow-y-auto rounded-2xl border-surface-2 bg-surface-1 p-6 text-sm text-foreground-2 shadow-xl">
@@ -62,9 +51,9 @@ export default function Sidebar() {
                 </div>
 
                 {user ? (
-                    myGroups.length > 0 ? (
+                    groups.length > 0 ? (
                         <div className="flex flex-col gap-2">
-                            {myGroups.map((group) => (
+                            {groups.map((group) => (
                                 <Link
                                     key={group.publicId}
                                     to={`/groups/${group.name}`}
